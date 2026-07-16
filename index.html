@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shawn Wu — trading & prediction-market systems</title>
+<meta name="description" content="Backend/systems engineer — exchange core, execution & risk, and prediction-market & on-chain trading tooling. Selected open-source work, all runnable and test-covered.">
+<style>
+  :root{
+    --bg:#0b0e13; --panel:#12161f; --panel-2:#171c27; --border:#232a38;
+    --text:#e8ecf4; --dim:#8a93a6; --faint:#5c667a;
+    --green:#35d488; --blue:#5aa2ff; --amber:#f4b942;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f6f8fc; --panel:#ffffff; --panel-2:#f0f3f9; --border:#dbe2ee;
+      --text:#111726; --dim:#586074; --faint:#8b93a6; --green:#12a866; --blue:#2f6fd8; }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--text);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:900px;margin:0 auto;padding:56px 22px 80px}
+  header .name{font-size:34px;font-weight:700;letter-spacing:-.5px;margin:0}
+  header .role{color:var(--dim);font-size:18px;margin:6px 0 0}
+  header .contact{margin:18px 0 0;color:var(--faint);font-size:14.5px}
+  header .contact a{color:var(--dim)}
+  .lead{font-size:17.5px;margin:26px 0 0;max-width:70ch}
+  .lead b{color:var(--text)}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--faint);
+    margin:52px 0 18px;font-weight:700}
+  .grid{display:grid;gap:14px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
+  .card .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+  .card h3{margin:0;font-size:18px}
+  .tag{font-size:12px;color:var(--green);border:1px solid var(--border);border-radius:999px;
+    padding:2px 9px;background:var(--panel-2)}
+  .card p{margin:10px 0 0;color:var(--dim);font-size:15px}
+  .card p b{color:var(--text);font-weight:600}
+  .links{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+  .links a{font-size:13.5px;border:1px solid var(--border);border-radius:8px;padding:6px 12px;
+    color:var(--text);background:var(--panel-2)}
+  .links a.live{border-color:var(--green);color:var(--green)}
+  .bring{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
+  .bring ul{margin:0;padding-left:18px;color:var(--dim)}
+  .bring li{margin:7px 0}
+  .bring li b{color:var(--text)}
+  footer{margin-top:56px;color:var(--faint);font-size:14px;border-top:1px solid var(--border);padding-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="name">Shawn Wu</p>
+    <p class="role">Backend / systems engineer — exchange core, execution &amp; risk, on-chain &amp; prediction-market trading tooling.</p>
+    <p class="contact">
+      <a href="mailto:wuxusenn@gmail.com">wuxusenn@gmail.com</a> ·
+      <a href="https://github.com/wuxusen">github.com/wuxusen</a> ·
+      <a href="cv.html">CV</a>
+    </p>
+  </header>
+
+  <p class="lead">
+    I build the parts of a trading system that cannot afford to be wrong — the
+    execution and risk layer between a strategy and the venue, and the market,
+    settlement and reliability plumbing around it. I've run an execution/risk
+    layer against <b>Binance USDT-M futures and spot in production</b>, down to
+    individual exchange error codes. Everything below is <b>public, runnable,
+    and test-covered</b> — code, not adjectives.
+  </p>
+
+  <h2>Selected work</h2>
+  <div class="grid">
+
+    <div class="card">
+      <div class="top"><h3>odds-market-maker</h3><span class="tag">market making · live pricing · risk</span></div>
+      <p>A two-sided market maker over live in-play odds: it de-vigs each book into a
+        <b>consensus fair price</b>, quotes with inventory-aware skew and hard exposure
+        caps, and a <b>circuit breaker cancels everything</b> the instant a goal, feed
+        stall or latency spike hits. Deterministic under a seed, <b>90+ tests</b>, paper
+        fills recorded in a hash-chained audit ledger anchored on Solana devnet.</p>
+      <div class="links">
+        <a class="live" href="https://wuxusen.github.io/odds-market-maker/">Live demo</a>
+        <a href="https://github.com/wuxusen/odds-market-maker">Repo</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>settlement-oracle</h3><span class="tag">prediction markets · on-chain proof</span></div>
+      <p>Trust-minimized settlement for prediction markets. It resolves contracts against
+        the <b>real final result</b> with a deterministic rule, hash-chains every settlement
+        into a tamper-evident log, and <b>anchors it on Solana</b> — so anyone can replay a
+        receipt from one transaction signature and confirm the outcome was never quietly
+        changed.</p>
+      <div class="links">
+        <a class="live" href="https://wuxusen.github.io/settlement-oracle/">Live demo</a>
+        <a href="https://github.com/wuxusen/settlement-oracle">Repo</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>Called It</h3><span class="tag">shipped consumer product · prediction markets</span></div>
+      <p>A provably-fair prediction game on real market data — a consumer-facing product,
+        live and playable. Your call is <b>SHA-256 committed before kickoff</b> (no
+        hindsight), then the real de-vigged win-probability line replays under you and the
+        commitment is revealed at full time. <b>Shareable result cards</b>, in-browser
+        crypto, zero backend.</p>
+      <div class="links">
+        <a class="live" href="https://wuxusen.github.io/called-it/">Play it</a>
+        <a href="https://github.com/wuxusen/called-it">Repo</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>binance-perp-toolkit</h3><span class="tag">execution &amp; risk · API hardening</span></div>
+      <p>The production-grade execution/risk shell of a live Binance USDT-M system —
+        the layer most bots die on. Handles the error codes that only show up live
+        (<b>-4164, -4061, -4130, -2021</b>), keeps protective orders in custody with an
+        audited <b>no-naked-exposure window</b> and crash recovery, enforces hard risk gates
+        in the execution path, and does <b>transient-vs-permanent retry with backoff, rate-limit
+        awareness, key handling and clock-skew re-sync</b>. Design rationale documented; tests
+        run offline against a fake exchange.</p>
+      <div class="links">
+        <a href="https://github.com/wuxusen/binance-perp-toolkit">Repo</a>
+        <a href="https://github.com/wuxusen/binance-perp-toolkit/blob/main/docs/DESIGN.md">Design doc</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h3>dydx-v4-testnet-demo</h3><span class="tag">on-chain venue integration</span></div>
+      <p>A working dYdX v4 testnet integration — the fiddly, correctness-critical part of
+        talking to an on-chain exchange: <b>human ↔ on-chain unit conversion</b> (quantums /
+        subticks), order placement and account reads against a live testnet. The kind of
+        precise on-chain plumbing that breaks silently if you get it wrong.</p>
+      <div class="links">
+        <a href="https://github.com/wuxusen/dydx-v4-testnet-demo">Repo</a>
+      </div>
+    </div>
+
+  </div>
+
+  <h2>What I bring to a prediction-market / trading product</h2>
+  <div class="bring">
+    <ul>
+      <li><b>Real market-API integration.</b> Order placement, position tracking and
+        closing against live venues — the same execution work, whether it's Binance,
+        an on-chain exchange, or a prediction market (Kalshi / Polymarket).</li>
+      <li><b>Positions, P&amp;L and persistence.</b> Real-time position and P&amp;L tracking
+        and a durable data layer for history and records — the core of any trading app.</li>
+      <li><b>API hardening.</b> Rate limiting, comprehensive error handling, retry with
+        backoff, key rotation, idempotent operations — my specialty, and the part that
+        separates a demo from something you can run with real money.</li>
+      <li><b>On-chain &amp; wallets.</b> Solana anchoring, SPL/Token-2022, on-chain venue
+        integration, and embedded-wallet auth flows (Privy).</li>
+      <li><b>Consumer polish.</b> Shipped, live products with shareable cards and clean UX —
+        not just backends.</li>
+    </ul>
+  </div>
+
+  <footer>
+    Written by me, not a template. Every project above is public and runnable —
+    read the code. &nbsp;·&nbsp; <a href="https://github.com/wuxusen">github.com/wuxusen</a>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shawn Wu — CV</title>
+<meta name="description" content="CV — backend/systems engineer focused on exchange core, execution & risk, and prediction-market & on-chain trading tooling.">
+<style>
+  :root{
+    --bg:#0b0e13; --panel:#12161f; --panel-2:#171c27; --border:#232a38;
+    --text:#e8ecf4; --dim:#8a93a6; --faint:#5c667a; --green:#35d488; --blue:#5aa2ff;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#ffffff; --panel:#ffffff; --panel-2:#f0f3f9; --border:#dbe2ee;
+      --text:#111726; --dim:#586074; --faint:#8b93a6; --green:#12a866; --blue:#2f6fd8; }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--text);
+    font:15.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:820px;margin:0 auto;padding:52px 22px 70px}
+  .name{font-size:30px;font-weight:700;letter-spacing:-.4px;margin:0}
+  .title{color:var(--dim);font-size:16.5px;margin:5px 0 0}
+  .meta{color:var(--faint);font-size:14px;margin:14px 0 0}
+  .meta a{color:var(--dim)}
+  h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--faint);
+    margin:38px 0 12px;font-weight:700;border-bottom:1px solid var(--border);padding-bottom:8px}
+  p{margin:0 0 12px}
+  .sum{max-width:74ch;color:var(--text)}
+  ul{margin:0;padding-left:20px}
+  li{margin:6px 0;color:var(--dim)}
+  li b,.sum b{color:var(--text);font-weight:600}
+  .proj{margin:0 0 16px}
+  .proj .h{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+  .proj .h b{font-size:15.5px}
+  .proj .h .k{color:var(--faint);font-size:13px}
+  .proj .d{color:var(--dim);font-size:14.5px;margin:4px 0 0}
+  .proj .l{font-size:13px;margin:5px 0 0}
+  .row{color:var(--dim)}
+  .row b{color:var(--text)}
+  @media print{ body{background:#fff;color:#000} :root{--text:#000;--dim:#333;--faint:#555;--border:#ccc} a{color:#000} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="name">Shawn Wu</p>
+  <p class="title">Trading &amp; exchange-systems engineer — execution, risk &amp; market integration</p>
+  <p class="meta">
+    Remote (UTC+8, worldwide overlap) ·
+    <a href="mailto:wuxusenn@gmail.com">wuxusenn@gmail.com</a> ·
+    <a href="https://github.com/wuxusen">github.com/wuxusen</a> ·
+    <a href="https://wuxusen.github.io/">portfolio</a>
+  </p>
+
+  <h2>Summary</h2>
+  <p class="sum">
+    Backend engineer focused on the parts of a trading system that cannot afford to
+    be wrong: the <b>execution and risk layer</b> between a strategy and the venue,
+    market and settlement integration, and the reliability plumbing around it. I've
+    built and operated an execution/risk layer against <b>Binance USDT-M futures and
+    spot in production</b>, down to individual exchange error codes and the ordering of
+    protective-order operations that keeps a leveraged position from ever going
+    unprotected. I ship code that assumes the network, the clock and the venue will
+    fail, and fails safe when they do. Most of my recent work — execution/risk,
+    market making, prediction-market settlement, on-chain integration — is
+    <b>open-source, runnable and test-covered</b>.
+  </p>
+
+  <h2>Key skills</h2>
+  <ul>
+    <li><b>Languages:</b> Java (primary — concurrency, low-latency, high-throughput backend); Python (execution/risk tooling, market systems, tests); JavaScript; SQL. Ramp into new stacks quickly (Solana web3.js, React) when a job needs it.</li>
+    <li><b>Trading &amp; markets:</b> execution / order lifecycle, position &amp; P&amp;L tracking, market-data ingestion, de-vigging &amp; fair-price construction, market making, prediction-market settlement.</li>
+    <li><b>Venue &amp; API integration:</b> REST &amp; WebSocket trading APIs (Binance USDT-M futures &amp; spot in production); on-chain venues (dYdX v4); the exchange error codes that only surface live.</li>
+    <li><b>Reliability &amp; API hardening:</b> rate-limit-aware retries, transient-vs-permanent backoff, idempotent order operations, key handling &amp; rotation, clock-skew re-sync, fail-safe state reconciliation after crashes.</li>
+    <li><b>On-chain:</b> Solana anchoring (Memo, SPL / Token-2022), embedded-wallet auth (Privy), human↔on-chain unit conversion.</li>
+    <li><b>Practices:</b> design-doc-first for non-obvious decisions; deterministic, network-free tests against fakes; async-first collaboration in English.</li>
+  </ul>
+
+  <h2>Selected projects</h2>
+
+  <div class="proj">
+    <div class="h"><b>odds-market-maker</b> <span class="k">— in-play market maker with a production risk stack (Python)</span></div>
+    <div class="d">Two-sided market maker over live odds: de-vigs each book to a consensus fair price, quotes with inventory-aware skew and hard exposure caps, and a circuit breaker cancels everything on a shock/feed-stall/latency spike. 90+ tests; paper fills in a hash-chained ledger anchored on Solana devnet.</div>
+    <div class="l"><a href="https://wuxusen.github.io/odds-market-maker/">live</a> · <a href="https://github.com/wuxusen/odds-market-maker">github.com/wuxusen/odds-market-maker</a></div>
+  </div>
+
+  <div class="proj">
+    <div class="h"><b>settlement-oracle</b> <span class="k">— trust-minimized prediction-market settlement (Python)</span></div>
+    <div class="d">Resolves prediction-market contracts against the real final result with a deterministic rule, hash-chains every settlement, and anchors it on Solana so anyone can verify from one transaction signature that the outcome wasn't changed.</div>
+    <div class="l"><a href="https://wuxusen.github.io/settlement-oracle/">live</a> · <a href="https://github.com/wuxusen/settlement-oracle">github.com/wuxusen/settlement-oracle</a></div>
+  </div>
+
+  <div class="proj">
+    <div class="h"><b>Called It</b> <span class="k">— shipped consumer product on real market data (Python/JS)</span></div>
+    <div class="d">A provably-fair, live prediction game: the pick is SHA-256 committed before kickoff, the real de-vigged win-probability line replays, and the commitment is revealed at full time. Shareable result cards, in-browser crypto, no backend.</div>
+    <div class="l"><a href="https://wuxusen.github.io/called-it/">play</a> · <a href="https://github.com/wuxusen/called-it">github.com/wuxusen/called-it</a></div>
+  </div>
+
+  <div class="proj">
+    <div class="h"><b>binance-perp-toolkit</b> <span class="k">— production execution &amp; risk shell (Python)</span></div>
+    <div class="d">The execution/risk plumbing of a live Binance USDT-M system: protective-order custody with an audited no-naked-exposure window and crash recovery, hard risk gates in the execution path, transient-vs-permanent retry with backoff, key handling, and clock-skew re-sync. Handles -4164 / -4061 / -4130 / -2021. Design reasoning documented; tests run offline against a fake exchange.</div>
+    <div class="l"><a href="https://github.com/wuxusen/binance-perp-toolkit">github.com/wuxusen/binance-perp-toolkit</a></div>
+  </div>
+
+  <div class="proj">
+    <div class="h"><b>dydx-v4-testnet-demo</b> <span class="k">— on-chain venue integration (Python)</span></div>
+    <div class="d">A working dYdX v4 testnet integration covering the correctness-critical part of an on-chain exchange: human↔on-chain unit conversion (quantums/subticks), order placement and account reads against a live testnet.</div>
+    <div class="l"><a href="https://github.com/wuxusen/dydx-v4-testnet-demo">github.com/wuxusen/dydx-v4-testnet-demo</a></div>
+  </div>
+
+  <h2>Professional background</h2>
+  <p class="row">
+    Built and operated the <b>execution and risk layer of a live crypto-derivatives
+    trading system in production</b> — Binance USDT-M futures and spot — owning order
+    placement, protective-order (stop-loss / take-profit) custody, hard risk gates,
+    exchange-error-code handling, and crash-recovery reconciliation. Primary backend
+    language Java (exchange core / high-concurrency, low-latency services); the public
+    work above is the execution/risk and market discipline rebuilt in the open.
+  </p>
+
+  <h2>Education</h2>
+  <p class="row">Computer Science / Software Engineering background. Details on request.</p>
+</div>
+</body>
+</html>
